@@ -1,5 +1,7 @@
 # ADYPU ERP – Salary / Payroll Module
 
+**▶ Live demo (sample data, 48 fictional staff): https://adypuadmission.github.io/salary/** — Dashboard, Attendance Desk, Review window (live recalculation), slips, bank payment, reports and certificates. Saving is simulated in the demo; on the ERP server everything runs for real. The demo is a static copy in `docs/`, rebuilt from the real module.
+
 Automatic salary calculation, validation, approvals, Excel files, salary slips, bank payment file, salary certificates and an analytics dashboard. It plugs straight into **adypu-erp.com**.
 
 It is built on the ERP's own stack: plain **PHP 8**, **MySQL**, **AdminLTE 3 / Bootstrap 4**, **jQuery**, **DataTables** and **Chart.js**, using the ERP's own `plugins/` and `dist/` files. Pages open inside the ERP's `iframebody` frame, like every other submenu.
