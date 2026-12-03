@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Employees &amp; Salary Structure | Payroll – ADYPU</title><link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=fallback'><link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css'><link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/css/adminlte.min.css'><link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/datatables.net-bs4@1.13.8/css/dataTables.bootstrap4.min.css'><link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/datatables.net-buttons-bs4@2.4.2/css/buttons.bootstrap4.min.css'><link rel='stylesheet' href='assets/payroll.css'></head><body class='pr-body'><script>window.DEMO_FILES={"att_final": "files/Final_Attendance_Leave_Nov_2026.xlsx", "review_json": "files/review_2026-11.json", "review_xlsx": "files/Pre_Run_Review_Nov_2026.xlsx", "rep_salary_sheet": "files/Salary_ADYPU_OCT_2026_with_formulas.xlsx", "rep_university": "files/University_Salary_Oct_2026.xlsx", "rep_department": "files/Departmentwise_Oct_2026.xlsx", "rep_pf": "files/PF_ECR_Oct_2026.xlsx", "rep_pt_tds": "files/PT_TDS_Oct_2026.xlsx", "bank": "files/Bank_File_Oct_2026.xlsx", "nov_sheet": "files/Salary_ADYPU_NOV_2026_final.xlsx"};</script><script src="assets/demo.js"></script><div class='pr-topbar d-flex align-items-center'><div class='pr-brand'><i class='fas fa-rupee-sign mr-2'></i>Salary / Payroll</div><ul class='pr-tabs'><li class=''><a href='index.html'><i class='fas fa-tachometer-alt'></i> Dashboard</a></li><li class=''><a href='rules.html'><i class='fas fa-sliders-h'></i> Payroll Rules</a></li><li class=''><a href='attendance_erp.html'><i class='fas fa-fingerprint'></i> Attendance Desk</a></li><li class=''><a href='upload.html'><i class='fas fa-file-upload'></i> Upload Excel</a></li><li class='active'><a href='employees.html'><i class='fas fa-users'></i> Employees & Structure</a></li><li class=''><a href='process.html'><i class='fas fa-calculator'></i> Process Payroll</a></li><li class=''><a href='payslips.html'><i class='fas fa-file-invoice'></i> Salary Slips</a></li><li class=''><a href='payment.html'><i class='fas fa-university'></i> Bank Payment</a></li><li class=''><a href='reports.html'><i class='fas fa-file-excel'></i> Excel Reports</a></li><li class=''><a href='certificates.html'><i class='fas fa-certificate'></i> Salary Certificates</a></li><li class=''><a href='my.html'><i class='fas fa-user-circle'></i> My Salary</a></li><li class=''><a href='datacentre.html'><i class='fas fa-exchange-alt'></i> Download / Upload Centre</a></li><li class=''><a href='settings.html'><i class='fas fa-user-shield'></i> Users & Audit</a></li></ul><div class='ml-auto pr-user'><i class="fas fa-user"></i> Dr. Demo Dean <span class='badge badge-light'>ADMIN</span></div></div><div class='container-fluid pt-3 pb-5'><h4 class='pr-title'>Employees &amp; Salary Structure</h4><div class="mb-2"><a href="?edit=" class="btn btn-sm btn-plum"><i class="fas fa-user-plus"></i> Add employee</a> <a href="upload.html" class="btn btn-sm btn-outline-secondary"><i class="fas fa-file-upload"></i> Bulk upload / update</a></div>
+<div class="card card-top"><div class="card-body">
+<table class="table table-sm table-striped pr-dt" style="width:100%"><thead><tr><th>Emp ID</th><th>Name</th><th>School</th><th>Designation</th><th>DOJ</th><th>Status</th><th>Category</th><th class="money">Monthly Gross</th><th>Regime</th><th>Bank / IFSC</th><th>PAN</th><th></th></tr></thead><tbody>
+<tr><td>AD1394</td><td>Kavita Bhosale</td><td>Administration</td><td>Office Executive</td><td>07/11/2020</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Non-Teaching</td><td class="money font-weight-bold">45,400</td><td>NEW</td>
+ <td class="small">XXXX2024 / SBIN0005943</td>
+ <td class="small">JHXXXXX77R</td>
+ <td><a href="?edit=AD1394" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>AD1401</td><td>Ganesh Chavan</td><td>Administration</td><td>Lab Assistant</td><td>25/06/2014</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Non-Teaching</td><td class="money font-weight-bold">32,400</td><td>NEW</td>
+ <td class="small">XXXX1751 / HDFC0001234</td>
+ <td class="small">HHXXXXX96Y</td>
+ <td><a href="?edit=AD1401" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>AD1408</td><td>Anjali Joshi</td><td>Administration</td><td>Lab Assistant</td><td>26/12/2015</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Non-Teaching</td><td class="money font-weight-bold">35,000</td><td>NEW</td>
+ <td class="small">XXXX4111 / SBIN0005943</td>
+ <td class="small">ALXXXXX66L</td>
+ <td><a href="?edit=AD1408" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>AD1415</td><td>Neha Kulkarni</td><td>Administration</td><td>Lab Assistant</td><td>14/02/2017</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Non-Teaching</td><td class="money font-weight-bold">41,800</td><td>NEW</td>
+ <td class="small">XXXX4087 / SBIN0005943</td>
+ <td class="small">GBXXXXX36O</td>
+ <td><a href="?edit=AD1415" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>AD1422</td><td>Rupali Salunkhe</td><td>Administration</td><td>Lab Assistant</td><td>25/09/2025</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Non-Teaching</td><td class="money font-weight-bold">37,000</td><td>OLD</td>
+ <td class="small">XXXX1706 / ICIC0000105</td>
+ <td class="small">WGXXXXX50M</td>
+ <td><a href="?edit=AD1422" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>DE1247</td><td>Dr. Vaishali Shinde</td><td>School Of Design</td><td>Professor</td><td>02/09/2012</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,83,200</td><td>NEW</td>
+ <td class="small">XXXX0933 / MAHB0000123</td>
+ <td class="small">MVXXXXX98H</td>
+ <td><a href="?edit=DE1247" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>DE1254</td><td>Dr. Meera Joshi</td><td>School Of Design</td><td>Professor</td><td>19/06/2024</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,80,800</td><td>NEW</td>
+ <td class="small">XXXX1723 / SBIN0005943</td>
+ <td class="small">XLXXXXX75U</td>
+ <td><a href="?edit=DE1254" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>DE1261</td><td>Dr. Swati Shinde</td><td>School Of Design</td><td>Associate Professor</td><td>26/01/2025</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,04,000</td><td>NEW</td>
+ <td class="small">XXXX1995 / MAHB0000123</td>
+ <td class="small">GBXXXXX91P</td>
+ <td><a href="?edit=DE1261" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>DE1268</td><td>Shweta Deshmukh</td><td>School Of Design</td><td>Assistant Professor</td><td>22/07/2016</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,13,800</td><td>OLD</td>
+ <td class="small">XXXX4872 / HDFC0001234</td>
+ <td class="small">TCXXXXX79I</td>
+ <td><a href="?edit=DE1268" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>DE1275</td><td>Dr. Seema Joshi</td><td>School Of Design</td><td>Associate Professor</td><td>05/08/2015</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,82,000</td><td>NEW</td>
+ <td class="small">XXXX7971 / HDFC0001234</td>
+ <td class="small">MQXXXXX28F</td>
+ <td><a href="?edit=DE1275" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>DE1282</td><td>Dr. Omkar Chavan</td><td>School Of Design</td><td>Professor</td><td>13/12/2019</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,44,800</td><td>OLD</td>
+ <td class="small">XXXX1428 / ICIC0000105</td>
+ <td class="small">EKXXXXX92U</td>
+ <td><a href="?edit=DE1282" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>DE1289</td><td>Deepa Kulkarni</td><td>School Of Design</td><td>Assistant Professor</td><td>09/03/2024</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,09,400</td><td>NEW</td>
+ <td class="small">XXXX7859 / ICIC0000105</td>
+ <td class="small">FHXXXXX31S</td>
+ <td><a href="?edit=DE1289" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1100</td><td>Dr. Yogesh Wagh</td><td>School Of Engineering</td><td>Associate Professor</td><td>10/05/2016</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,59,800</td><td>NEW</td>
+ <td class="small">XXXX0205 / HDFC0001234</td>
+ <td class="small">DJXXXXX64U</td>
+ <td><a href="?edit=EN1100" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1107</td><td>Dr. Mahesh Mane</td><td>School Of Engineering</td><td>Professor</td><td>02/01/2012</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,18,400</td><td>NEW</td>
+ <td class="small">XXXX5097 / MAHB0000123</td>
+ <td class="small">TOXXXXX00L</td>
+ <td><a href="?edit=EN1107" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1114</td><td>Vikram Mane</td><td>School Of Engineering</td><td>Assistant Professor</td><td>27/11/2023</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,03,000</td><td>NEW</td>
+ <td class="small">XXXX7493 / SBIN0005943</td>
+ <td class="small">CZXXXXX63Q</td>
+ <td><a href="?edit=EN1114" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1121</td><td>Dr. Ajay More</td><td>School Of Engineering</td><td>Professor</td><td>20/12/2019</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,78,400</td><td>NEW</td>
+ <td class="small">XXXX9039 / MAHB0000123</td>
+ <td class="small">SGXXXXX58A</td>
+ <td><a href="?edit=EN1121" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1128</td><td>Dr. Omkar Gaikwad</td><td>School Of Engineering</td><td>Professor</td><td>28/11/2012</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,30,400</td><td>NEW</td>
+ <td class="small">XXXX5280 / ICIC0000105</td>
+ <td class="small">BQXXXXX41S</td>
+ <td><a href="?edit=EN1128" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1135</td><td>Akash Patil</td><td>School Of Engineering</td><td>Assistant Professor</td><td>24/09/2016</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">87,400</td><td>NEW</td>
+ <td class="small">XXXX4869 / ICIC0000105</td>
+ <td class="small">EJXXXXX25T</td>
+ <td><a href="?edit=EN1135" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1142</td><td>Dr. Pallavi Jadhav</td><td>School Of Engineering</td><td>Associate Professor</td><td>26/02/2013</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,68,400</td><td>NEW</td>
+ <td class="small">XXXX2227 / HDFC0001234</td>
+ <td class="small">NHXXXXX10D</td>
+ <td><a href="?edit=EN1142" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1149</td><td>Dr. Rohan Pawar</td><td>School Of Engineering</td><td>Associate Professor</td><td>17/03/2020</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,61,600</td><td>OLD</td>
+ <td class="small">XXXX1743 / MAHB0000123</td>
+ <td class="small">ACXXXXX52O</td>
+ <td><a href="?edit=EN1149" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1156</td><td>Sachin Deshmukh</td><td>School Of Engineering</td><td>Assistant Professor</td><td>16/11/2015</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">98,200</td><td>NEW</td>
+ <td class="small">XXXX4773 / </td>
+ <td class="small">XSXXXXX46G</td>
+ <td><a href="?edit=EN1156" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1163</td><td>Dr. Rekha Gaikwad</td><td>School Of Engineering</td><td>Professor</td><td>05/05/2012</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,37,600</td><td>NEW</td>
+ <td class="small">XXXX1590 / HDFC0001234</td>
+ <td class="small">XPXXXXX72R</td>
+ <td><a href="?edit=EN1163" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1170</td><td>Dr. Vaishali Patil</td><td>School Of Engineering</td><td>Associate Professor</td><td>24/10/2015</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,70,000</td><td>NEW</td>
+ <td class="small">XXXX1923 / HDFC0001234</td>
+ <td class="small">VTXXXXX04F</td>
+ <td><a href="?edit=EN1170" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1177</td><td>Seema Chavan</td><td>School Of Engineering</td><td>Assistant Professor</td><td>15/02/2024</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,03,600</td><td>NEW</td>
+ <td class="small">XXXX4083 / ICIC0000105</td>
+ <td class="small">HOXXXXX44O</td>
+ <td><a href="?edit=EN1177" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1184</td><td>Rahul Mane</td><td>School Of Engineering</td><td>Assistant Professor</td><td>18/11/2015</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">82,800</td><td>NEW</td>
+ <td class="small">XXXX6461 / HDFC0001234</td>
+ <td class="small">QGXXXXX65A</td>
+ <td><a href="?edit=EN1184" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>EN1191</td><td>Sneha Kale</td><td>School Of Engineering</td><td>Assistant Professor</td><td>10/02/2019</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,00,000</td><td>NEW</td>
+ <td class="small">XXXX1854 / MAHB0000123</td>
+ <td class="small">FOXXXXX75G</td>
+ <td><a href="?edit=EN1191" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>SE1808</td><td>Dr. Demo Dean</td><td>School Of Engineering</td><td>Dean And Professor</td><td>22/09/2025</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,80,000</td><td>NEW</td>
+ <td class="small"><span class="flag flag-danger">missing</span></td>
+ <td class="small"><span class="flag flag-warning">missing</span></td>
+ <td><a href="?edit=SE1808" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>LA1296</td><td>Dr. Neha Mane</td><td>School Of Law</td><td>Professor</td><td>25/07/2023</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,40,000</td><td>NEW</td>
+ <td class="small">XXXX7136 / ICIC0000105</td>
+ <td class="small">MHXXXXX44Q</td>
+ <td><a href="?edit=LA1296" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>LA1303</td><td>Dr. Swati Pawar</td><td>School Of Law</td><td>Associate Professor</td><td>09/05/2021</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,61,600</td><td>NEW</td>
+ <td class="small">XXXX0772 / ICIC0000105</td>
+ <td class="small">EEXXXXX83A</td>
+ <td><a href="?edit=LA1303" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>LA1310</td><td>Dr. Sandeep Gaikwad</td><td>School Of Law</td><td>Professor</td><td>05/11/2018</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,76,000</td><td>NEW</td>
+ <td class="small">XXXX5572 / MAHB0000123</td>
+ <td class="small">NLXXXXX20D</td>
+ <td><a href="?edit=LA1310" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>LA1317</td><td>Dr. Suresh Deshmukh</td><td>School Of Law</td><td>Professor</td><td>10/02/2019</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,80,800</td><td>NEW</td>
+ <td class="small">XXXX4249 / HDFC0001234</td>
+ <td class="small">IXXXXXX25V</td>
+ <td><a href="?edit=LA1317" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>LA1324</td><td>Dr. Suresh Deshmukh</td><td>School Of Law</td><td>Associate Professor</td><td>07/12/2017</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,92,200</td><td>OLD</td>
+ <td class="small">XXXX3988 / MAHB0000123</td>
+ <td class="small">WVXXXXX61H</td>
+ <td><a href="?edit=LA1324" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>LA1331</td><td>Dr. Deepa Pawar</td><td>School Of Law</td><td>Associate Professor</td><td>10/10/2016</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,71,800</td><td>NEW</td>
+ <td class="small">XXXX8209 / HDFC0001234</td>
+ <td class="small">NGXXXXX35C</td>
+ <td><a href="?edit=LA1331" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>LA1338</td><td>Dr. Kiran Joshi</td><td>School Of Law</td><td>Professor</td><td>22/09/2022</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,66,400</td><td>NEW</td>
+ <td class="small">XXXX0196 / ICIC0000105</td>
+ <td class="small">TXXXXXX47R</td>
+ <td><a href="?edit=LA1338" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>MA1198</td><td>Dr. Tushar Salunkhe</td><td>School Of Management</td><td>Professor</td><td>09/08/2021</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,83,200</td><td>NEW</td>
+ <td class="small">XXXX7751 / MAHB0000123</td>
+ <td class="small">YZXXXXX99P</td>
+ <td><a href="?edit=MA1198" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>MA1205</td><td>Kavita Chavan</td><td>School Of Management</td><td>Assistant Professor</td><td>04/11/2018</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,11,400</td><td>NEW</td>
+ <td class="small">XXXX1141 / SBIN0005943</td>
+ <td class="small">YEXXXXX24K</td>
+ <td><a href="?edit=MA1205" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>MA1212</td><td>Akash Jadhav</td><td>School Of Management</td><td>Assistant Professor</td><td>20/10/2025</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">96,300</td><td>NEW</td>
+ <td class="small">XXXX6226 / SBIN0005943</td>
+ <td class="small">ZHXXXXX38B</td>
+ <td><a href="?edit=MA1212" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>MA1219</td><td>Rohan Chavan</td><td>School Of Management</td><td>Lab Assistant</td><td>24/06/2016</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Non-Teaching</td><td class="money font-weight-bold">37,800</td><td>NEW</td>
+ <td class="small">XXXX5628 / SBIN0005943</td>
+ <td class="small">GEXXXXX54W</td>
+ <td><a href="?edit=MA1219" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>MA1226</td><td>Dr. Rahul Bhosale</td><td>School Of Management</td><td>Professor</td><td>14/11/2016</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,32,800</td><td>NEW</td>
+ <td class="small">XXXX7449 / HDFC0001234</td>
+ <td class="small">PLXXXXX60X</td>
+ <td><a href="?edit=MA1226" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>MA1233</td><td>Dr. Meera More</td><td>School Of Management</td><td>Professor</td><td>09/04/2013</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,30,400</td><td>NEW</td>
+ <td class="small">XXXX6456 / ICIC0000105</td>
+ <td class="small">UMXXXXX14U</td>
+ <td><a href="?edit=MA1233" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>MA1240</td><td>Dr. Pooja Joshi</td><td>School Of Management</td><td>Professor</td><td>06/02/2019</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,52,000</td><td>NEW</td>
+ <td class="small">XXXX0589 / HDFC0001234</td>
+ <td class="small">IOXXXXX74C</td>
+ <td><a href="?edit=MA1240" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>PH1345</td><td>Dr. Suresh Mane</td><td>School Of Pharmacy</td><td>Professor</td><td>06/12/2023</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,49,600</td><td>NEW</td>
+ <td class="small">XXXX1982 / MAHB0000123</td>
+ <td class="small">YJXXXXX54S</td>
+ <td><a href="?edit=PH1345" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>PH1352</td><td>Anjali Shirke</td><td>School Of Pharmacy</td><td>Assistant Professor</td><td>23/11/2023</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">86,400</td><td>NEW</td>
+ <td class="small">XXXX1841 / ICIC0000105</td>
+ <td class="small">JEXXXXX26H</td>
+ <td><a href="?edit=PH1352" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>PH1359</td><td>Dr. Yogesh Joshi</td><td>School Of Pharmacy</td><td>Associate Professor</td><td>03/05/2019</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">1,93,800</td><td>NEW</td>
+ <td class="small">XXXX4499 / SBIN0005943</td>
+ <td class="small">KNXXXXX87C</td>
+ <td><a href="?edit=PH1359" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>PH1366</td><td>Ajay Joshi</td><td>School Of Pharmacy</td><td>Lab Assistant</td><td>02/04/2025</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Non-Teaching</td><td class="money font-weight-bold">35,000</td><td>NEW</td>
+ <td class="small">XXXX7564 / ICIC0000105</td>
+ <td class="small">HQXXXXX82D</td>
+ <td><a href="?edit=PH1366" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>PH1373</td><td>Komal Kulkarni</td><td>School Of Pharmacy</td><td>Assistant Professor</td><td>10/10/2016</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">95,400</td><td>OLD</td>
+ <td class="small">XXXX4830 / HDFC0001234</td>
+ <td class="small">WDXXXXX74N</td>
+ <td><a href="?edit=PH1373" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>PH1380</td><td>Tushar Chavan</td><td>School Of Pharmacy</td><td>Assistant Professor</td><td>28/06/2020</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">86,400</td><td>NEW</td>
+ <td class="small">XXXX8469 / HDFC0001234</td>
+ <td class="small">EOXXXXX83N</td>
+ <td><a href="?edit=PH1380" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+<tr><td>PH1387</td><td>Dr. Vikram Pawar</td><td>School Of Pharmacy</td><td>Professor</td><td>02/11/2013</td>
+ <td><span class="badge badge-success">Active</span></td>
+ <td class="small">Teaching</td><td class="money font-weight-bold">2,54,400</td><td>NEW</td>
+ <td class="small">XXXX6602 / HDFC0001234</td>
+ <td class="small">QAXXXXX74T</td>
+ <td><a href="?edit=PH1387" class="btn btn-xs btn-sm py-0 btn-outline-primary"><i class="fas fa-edit"></i></a></td></tr>
+</tbody></table></div></div>
+</div><script src='https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js'></script><script src='https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js'></script><script src='https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/js/adminlte.min.js'></script><script src='https://cdn.jsdelivr.net/npm/datatables.net@1.13.8/js/jquery.dataTables.min.js'></script><script src='https://cdn.jsdelivr.net/npm/datatables.net-bs4@1.13.8/js/dataTables.bootstrap4.min.js'></script><script src='https://cdn.jsdelivr.net/npm/datatables.net-buttons@2.4.2/js/dataTables.buttons.min.js'></script><script src='https://cdn.jsdelivr.net/npm/datatables.net-buttons-bs4@2.4.2/js/buttons.bootstrap4.min.js'></script><script src='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js'></script><script src='https://cdn.jsdelivr.net/npm/datatables.net-buttons@2.4.2/js/buttons.html5.min.js'></script><script src='https://cdn.jsdelivr.net/npm/datatables.net-buttons@2.4.2/js/buttons.print.min.js'></script><script src='https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js'></script><script src='assets/payroll.js'></script></body></html>
