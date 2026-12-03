@@ -1,0 +1,7 @@
+# runtime data - never commit real payroll data
+administrator/payroll/data/*
+!administrator/payroll/data/README.md
+!administrator/payroll/data/.htaccess
+administrator/payroll/assets/vendor/
+*.sqlite
+.env
