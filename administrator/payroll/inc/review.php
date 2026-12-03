@@ -137,7 +137,7 @@ function review_checks(string $ym, array $P): array {
     $R = rules(); $cnt = function (array $codes) use ($P) { $n = []; foreach ($P['rows'] as $r) foreach ($r['flags'] as $f) if (in_array($f[1], $codes, true)) { $n[$r['id']] = 1; } return count($n); };
     $meta = row('SELECT * FROM ' . T('att_meta') . ' WHERE month=?', [$ym]);
     $needs = 0; foreach (rows('SELECT summary FROM ' . T('att_days') . ' WHERE month=?', [$ym]) as $a) { $s = json_decode($a['summary'], true); if (!empty($s['sum']['needs'])) $needs++; }
-    $pendReq = (int)val('SELECT COUNT(*) FROM ' . T('att_exc') . " WHERE month=? AND status='pending'", [$ym]);
+    $pendReq = (int)val('SELECT COUNT(*) FROM ' . T('att_exc') . " WHERE month=? AND status='requested'", [$ym]);
     $lastExc = val('SELECT MAX(COALESCE(decided_at, created_at)) FROM ' . T('att_exc') . ' WHERE month=?', [$ym]);
     $c = [];
     $c[] = $meta ? ['ok', 'ERP attendance synced', 'Punches & leaves read on ' . date('d M, H:i', strtotime($meta['fetched_at'])), 'attendance_erp.php']
