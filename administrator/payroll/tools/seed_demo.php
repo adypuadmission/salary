@@ -64,4 +64,44 @@ foreach (['2026-08', '2026-09', '2026-10', '2026-11'] as $mi => $ym) {
         q('UPDATE ' . T('lines') . " SET pay_status='paid', utr=?, paid_on=? WHERE month=? AND emp_id=?", ['N' . str_replace('-', '', $ym) . mt_rand(100000, 999999), "$ym-28", $ym, $p['emp_id']]);
     audit('demo_seed', "closed $ym", $ym);
 }
-echo "Seeded " . count($master) . " employees; Aug–Oct 2026 closed & paid; November 2026 attendance file in sample_data/.\nLogins (password Demo@2026): SE1808 admin, HR01 hr, ACC01 accounts\n";
+
+/* ---------- November 2026 on the Attendance Desk: a realistic ERP biometric export (25 Oct → 24 Nov),
+ * approved ERP leaves, a festival holiday, mis-punches, late marks and two staff requests waiting for HR. */
+require_once __DIR__ . '/../inc/erp_attendance.php';
+$ym = '2026-11'; $dates = []; for ($d = strtotime('2026-10-25'); $d <= strtotime('2026-11-24'); $d += 86400) $dates[] = date('Y-m-d', $d);
+$holiday = '2026-11-10';                                   // Diwali (Balipratipada) – found automatically: nobody punched
+$fmt = fn($m) => sprintf('%02d:%02d%s', (intdiv($m, 60) % 12) ?: 12, $m % 60, $m >= 720 ? 'PM' : 'AM');
+$rowsHtml = ''; $leaves = []; $requests = []; $sr = 0;
+foreach ($master as $e) {
+    $id = $e['emp_id']; $cells = '';
+    foreach ($dates as $d) {
+        $w = (int)date('w', strtotime($d)); $c = '--';
+        if ($w !== 0 && $w !== 6 && $d !== $holiday) {
+            $r = mt_rand(1, 1000);
+            if ($id !== 'SE1808' && $r <= 30) {                               // absent
+                $k = mt_rand(1, 10);
+                if ($k <= 6) $leaves[] = ['emp_id' => $id, 'leave_type' => $k <= 4 ? 'CL' : 'ML', 'from_date' => $d, 'to_date' => $d, 'status' => 'Approved', 'reason' => 'Applied in ERP'];
+                elseif ($k === 7) $leaves[] = ['emp_id' => $id, 'leave_type' => 'OD', 'from_date' => $d, 'to_date' => $d, 'status' => 'Approved', 'reason' => 'Exam duty'];
+                // k 8-10: absence with no leave → shows on the desk as "needs attention"
+            } elseif ($id !== 'SE1808' && $r <= 42) {                         // forgot to punch out → single punch
+                $in = 540 + mt_rand(0, 35); $c = $fmt($in) . ' : ' . $fmt($in) . '|0 : 0';
+                if (count($requests) < 2) $requests[] = [$id, $d];
+            } else {
+                $in = 525 + mt_rand(0, $r > 980 ? 70 : 40); $out = 1020 + mt_rand(0, 60); $mins = $out - $in;
+                $c = $fmt($in) . ' : ' . $fmt($out) . '|' . intdiv($mins, 60) . ' : ' . ($mins % 60);
+            }
+        }
+        $cells .= '<td>' . str_replace('|', '<br>', $c) . '</td>';
+    }
+    $rowsHtml .= '<tr><td>' . (++$sr) . '</td><td>' . htmlspecialchars($e['name']) . "</td><td>$id</td>$cells</tr>";
+}
+$hdr = '<tr><th>Sr. No</th><th>Employee Name</th><th>Employee Code</th>' . implode('', array_map(fn($d) => '<th>' . date('d/m/Y', strtotime($d)) . '</th>', $dates)) . '</tr>';
+$html = "<table><thead>$hdr</thead><tbody>$rowsHtml</tbody></table>";
+file_put_contents("$demoDir/3_ERP_Attendance_November_2026_demo.xls", $html);
+leaves_import($leaves, 'erp_db', $dates[0], end($dates));
+erp_att_store($ym, erp_att_parse($html), 'Demo ERP export (25 Oct – 24 Nov 2026)');
+foreach ($requests as [$id, $d]) q('INSERT INTO ' . T('att_exc') . " (month, emp_id, d, code, reason, status, requested_by, created_at) VALUES (?,?,?,?,?,'requested',?,?)",
+    [$ym, $id, $d, 'P', 'Forgot to punch out – was in class till 5 pm', $id, date('Y-m-d H:i:s')]);
+erp_att_recalc($ym);
+audit('demo_seed', 'November ERP attendance on the desk: ' . count($master) . ' staff, ' . count($leaves) . ' leaves, ' . count($requests) . ' staff requests', $ym);
+echo "Seeded " . count($master) . " employees; Aug–Oct 2026 closed & paid; November 2026 synced on the Attendance Desk (leaves, holiday, mis-punches, 2 staff requests); sample files in sample_data/.\nLogins (password Demo@2026): SE1808 admin, HR01 hr, ACC01 accounts\n";
