@@ -40,7 +40,7 @@ $demoDir = __DIR__ . '/../sample_data'; @mkdir($demoDir);
 xlsx_write("$demoDir/1_Employee_Master_Salary_Structure.xlsx", template_sheets('master', '2026-11'));
 $users = [['SE1808', 'admin'], ['HR01', 'hr'], ['ACC01', 'accounts']];
 foreach ($users as [$id, $r]) q('REPLACE INTO ' . T('users') . ' (emp_id,name,role,school_scope,password_hash,created_at) VALUES (?,?,?,?,?,?)',
-    [$id, $id === 'SE1808' ? 'Dr. Demo Dean' : ($r === 'hr' ? 'HR Officer (demo)' : 'Accounts Officer (demo)'), $r, '', password_hash('Demo@2026', PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
+    [$id, $id === 'SE1808' ? 'Dr. Demo Dean' : ($r === 'hr' ? 'HR Officer (demo)' : 'Accounts Officer (demo)'), $r, '', password_hash(getenv('PAYROLL_DEMO_PASSWORD') ?: 'Demo@2026', PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
 $_SESSION['pr_user'] = 'SE1808';
 foreach (['2026-08', '2026-09', '2026-10', '2026-11'] as $mi => $ym) {
     $att = [];
@@ -104,4 +104,4 @@ foreach ($requests as [$id, $d]) q('INSERT INTO ' . T('att_exc') . " (month, emp
     [$ym, $id, $d, 'P', 'Forgot to punch out – was in class till 5 pm', $id, date('Y-m-d H:i:s')]);
 erp_att_recalc($ym);
 audit('demo_seed', 'November ERP attendance on the desk: ' . count($master) . ' staff, ' . count($leaves) . ' leaves, ' . count($requests) . ' staff requests', $ym);
-echo "Seeded " . count($master) . " employees; Aug–Oct 2026 closed & paid; November 2026 synced on the Attendance Desk (leaves, holiday, mis-punches, 2 staff requests); sample files in sample_data/.\nLogins (password Demo@2026): SE1808 admin, HR01 hr, ACC01 accounts\n";
+echo "Seeded " . count($master) . " employees; Aug–Oct 2026 closed & paid; November 2026 synced on the Attendance Desk (leaves, holiday, mis-punches, 2 staff requests); sample files in sample_data/.\nLogins: SE1808 admin, HR01 hr, ACC01 accounts – password " . (getenv('PAYROLL_DEMO_PASSWORD') ? 'from PAYROLL_DEMO_PASSWORD' : 'Demo@2026') . "\n";
