@@ -1,0 +1,9 @@
+.git
+  docs
+  *.md
+  Dockerfile
+  render.yaml
+  administrator/payroll/data/*.sqlite
+  administrator/payroll/data/.installed*
+  administrator/payroll/assets/vendor
+  
