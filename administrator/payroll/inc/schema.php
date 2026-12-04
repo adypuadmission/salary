@@ -1,7 +1,7 @@
 <?php
 /* Creates payroll tables on first run (MySQL or SQLite). Safe to run repeatedly. */
 function payroll_install(PDO $pdo, string $driver, string $p): void {
-    $flag = dirname(__DIR__) . '/data/.installed_v6_' . md5($driver . $p);
+    $flag = dirname(__DIR__) . '/data/.installed_v7_' . md5($driver . $p);
     if (is_file($flag)) return;
     $my = $driver === 'mysql';
     $eng = $my ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4' : '';
@@ -43,6 +43,7 @@ function payroll_install(PDO $pdo, string $driver, string $p): void {
   half_day TINYINT DEFAULT 0, status VARCHAR(15) DEFAULT 'Approved', source VARCHAR(20) DEFAULT 'erp', ref VARCHAR(60), reason VARCHAR(255), imported_at DATETIME)$eng",
 "CREATE TABLE IF NOT EXISTS {$p}att_exc (id $auto, month VARCHAR(7) NOT NULL, emp_id VARCHAR(30) NOT NULL, d DATE NOT NULL, code VARCHAR(8) NOT NULL, reason VARCHAR(255),
   status VARCHAR(12) DEFAULT 'approved', requested_by VARCHAR(30), decided_by VARCHAR(30), created_at DATETIME, decided_at DATETIME)$eng",
+"CREATE TABLE IF NOT EXISTS {$p}login_fail (ip VARCHAR(45), emp_id VARCHAR(30), ts DATETIME)$eng",
 "CREATE TABLE IF NOT EXISTS {$p}confirms (id $auto, month VARCHAR(7) NOT NULL, ts DATETIME, user_id VARCHAR(30), fingerprint VARCHAR(64), edits TEXT, checklist TEXT, note VARCHAR(255), totals TEXT)$eng",
 "CREATE TABLE IF NOT EXISTS {$p}audit (id $auto, ts DATETIME, user_id VARCHAR(30), action VARCHAR(60), month VARCHAR(7), details TEXT, ip VARCHAR(45))$eng",
     ];

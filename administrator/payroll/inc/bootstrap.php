@@ -6,10 +6,9 @@ $CFG = require __DIR__ . '/../config.php';
 date_default_timezone_set($CFG['timezone']);
 if (!empty($CFG['debug'])) { ini_set('display_errors', '1'); error_reporting(E_ALL); }
 
-if (session_status() === PHP_SESSION_NONE) {
-    if (!empty($CFG['erp_session_name'])) session_name($CFG['erp_session_name']);
-    session_start();
-}
+require_once __DIR__ . '/security.php';
+pr_session_start($CFG);
+pr_security_headers($CFG);
 
 require_once __DIR__ . '/schema.php';
 require_once __DIR__ . '/engine.php';
@@ -161,6 +160,7 @@ function page_head(string $title, bool $chrome = true): void {
     echo "<link rel='stylesheet' href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700&display=fallback'>";
     foreach ($a['css'] as $c) echo "<link rel='stylesheet' href='" . h($c) . "'>";
     echo "<link rel='stylesheet' href='assets/payroll.css'></head><body class='pr-body'>";
+    if (!empty($CFG['test_banner'])) echo "<div style='background:#F89621;color:#3a1a00;font-weight:600;text-align:center;padding:5px 10px;font-size:13px'><i class='fas fa-flask'></i> " . h($CFG['test_banner']) . '</div>';
     if (!$chrome) return;
     echo "<div class='pr-topbar d-flex align-items-center'><div class='pr-brand'><i class='fas fa-rupee-sign mr-2'></i>Salary / Payroll</div><ul class='pr-tabs'>";
     foreach (nav_items() as [$href, $ico, $lbl]) echo "<li class='" . ($self === $href ? 'active' : '') . "'><a href='$href'><i class='fas $ico'></i> $lbl</a></li>";
