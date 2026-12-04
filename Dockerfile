@@ -12,6 +12,7 @@ COPY deploy/entrypoint.sh /usr/local/bin/payroll-entrypoint
 COPY administrator/payroll /var/www/html/administrator/payroll
 RUN chmod 755 /usr/local/bin/payroll-entrypoint \
  && rm -f /var/www/html/administrator/payroll/data/*.sqlite /var/www/html/administrator/payroll/data/.installed* \
+ && printf '<?php header("Location: /administrator/payroll/", true, 302);\n' > /var/www/html/index.php \
  && chown -R root:root /var/www/html && chown -R www-data:www-data /var/www/html/administrator/payroll/data
 EXPOSE 10000
 ENTRYPOINT ["payroll-entrypoint"]
