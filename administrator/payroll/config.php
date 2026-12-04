@@ -94,6 +94,18 @@ return [
     /* Optional: an ERP page (HR login) that lists all leaves as a table – fetched by the browser, any column order */
     'erp_leave_url' => '',   // e.g. '../employeerelated/leave_report.php?from={FROM}&to={TO}'
 
+    /* ---------- Security ----------
+     * standalone      true when the module runs on its own server (test / staging): hardened session cookie
+     * idle_minutes    sign out after this many idle minutes (0 = never)
+     * frame_ancestors who may show these pages in a frame. Inside the ERP: "'self'". Test server that the
+     *                 ERP frames from another domain: "'self' https://adypu-erp.com"
+     * trust_proxy     true only behind a known reverse proxy / load balancer (Render, Cloudflare) */
+    'standalone'      => (bool)getenv('PAYROLL_STANDALONE'),
+    'idle_minutes'    => (int)(getenv('PAYROLL_IDLE_MINUTES') ?: 30),
+    'frame_ancestors' => getenv('PAYROLL_FRAME_ANCESTORS') ?: "'self'",
+    'trust_proxy'     => (bool)getenv('PAYROLL_TRUST_PROXY'),
+    'test_banner'     => getenv('PAYROLL_TEST_BANNER') ?: '',
+
     'timezone' => 'Asia/Kolkata',
-    'debug'    => false,
+    'debug'    => (bool)getenv('PAYROLL_DEBUG'),
 ];

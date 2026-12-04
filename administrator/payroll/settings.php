@@ -8,6 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     elseif ($id) {
         $role = array_key_exists($_POST['role'], ROLES) ? $_POST['role'] : 'employee';
         $old = row('SELECT * FROM ' . T('users') . ' WHERE emp_id=?', [$id]);
+        if (trim($_POST['password'] ?? '') !== '' && !pr_password_ok($_POST['password'])) { flash('Password needs at least 10 characters with letters and numbers.', 'danger'); redirect('settings.php'); }
         $hash = trim($_POST['password'] ?? '') !== '' ? password_hash($_POST['password'], PASSWORD_DEFAULT) : ($old['password_hash'] ?? null);
         $name = trim($_POST['name'] ?? '') ?: (val('SELECT name FROM ' . T('employees') . ' WHERE emp_id=?', [$id]) ?: $id);
         q('REPLACE INTO ' . T('users') . ' (emp_id, name, role, school_scope, password_hash, created_at) VALUES (?,?,?,?,?,?)', [$id, $name, $role, '', $hash, $old['created_at'] ?? date('Y-m-d H:i:s')]);

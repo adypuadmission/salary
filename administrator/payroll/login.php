@@ -4,14 +4,18 @@ require __DIR__ . '/inc/bootstrap.php';
 if (!$CFG['allow_local_login']) redirect($CFG['erp_login_url']);
 $err = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    csrf_check();
-    $u = row('SELECT * FROM ' . T('users') . ' WHERE emp_id=?', [trim($_POST['emp_id'] ?? '')]);
+    csrf_check(); $emp = strtoupper(trim((string)($_POST['emp_id'] ?? '')));
+    if ($wait = pr_login_blocked($emp)) { $err = 'Too many failed attempts. Try again in ' . ceil($wait / 60) . ' minute(s).'; goto show; }
+    $u = row('SELECT * FROM ' . T('users') . ' WHERE emp_id=?', [$emp]);
     if ($u && $u['password_hash'] && password_verify($_POST['password'] ?? '', $u['password_hash'])) {
-        session_regenerate_id(true); $_SESSION['pr_user'] = $u['emp_id']; audit('login', 'local login');
+        pr_login_ok($emp); session_regenerate_id(true); $_SESSION['pr_user'] = $u['emp_id']; $_SESSION['pr_seen'] = time(); audit('login', 'local login from ' . pr_client_ip());
         $next = $_GET['next'] ?? 'index.php'; redirect(preg_match('#^[\w./?=&%-]+$#', $next) && !str_contains($next, '//') ? $next : 'index.php');
     }
+    pr_login_failed($emp); usleep(random_int(200000, 500000));
     $err = 'Invalid Employee ID or password.';
 }
+if (!empty($_SESSION['pr_timeout'])) { unset($_SESSION['pr_timeout']); $err = $err ?: 'You were signed out after ' . (int)$CFG['idle_minutes'] . ' minutes of inactivity.'; }
+show:
 page_head('Login', false); ?>
 <div class="login-box-pr"><div class="card card-top"><div class="card-body p-4">
   <div class="text-center mb-3"><img src="<?= h($CFG['org']['logo']) ?>" style="max-width:240px"><h5 class="mt-3 pr-title">Salary / Payroll Module</h5></div>

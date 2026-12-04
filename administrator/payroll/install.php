@@ -4,11 +4,11 @@ require __DIR__ . '/inc/bootstrap.php';
 if (val('SELECT COUNT(*) FROM ' . T('users') . " WHERE role='admin'")) { redirect('index.php'); }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check(); $id = strtoupper(trim($_POST['emp_id']));
-    if ($id && strlen($_POST['password']) >= 8) {
+    if ($id && pr_password_ok((string)$_POST['password'])) {
         q('REPLACE INTO ' . T('users') . " (emp_id, name, role, school_scope, password_hash, created_at) VALUES (?,?,'admin','',?,?)", [$id, trim($_POST['name']) ?: $id, password_hash($_POST['password'], PASSWORD_DEFAULT), date('Y-m-d H:i:s')]);
         $_SESSION['pr_user'] = $id; audit('install', 'first admin created'); flash('Payroll module installed. Next: set Rules, then upload the Employee Master.'); redirect('rules.php');
     }
-    flash('Employee ID and a password of at least 8 characters are required.', 'danger');
+    flash('Employee ID and a password of at least 10 characters with letters and numbers are required.', 'danger');
 }
 page_head('Install payroll module', false); foreach (flash() as [$t, $m]) echo "<div class='alert alert-$t m-3'>$m</div>"; ?>
 <div class="login-box-pr"><div class="card card-top"><div class="card-body p-4"><img src="<?= h($CFG['org']['logo']) ?>" style="max-width:230px"><h5 class="pr-title mt-3">Create payroll administrator</h5>
