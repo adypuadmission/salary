@@ -59,11 +59,11 @@ function flash(?string $msg = null, string $type = 'success') {
 function csrf(): string { if (empty($_SESSION['pr_csrf'])) $_SESSION['pr_csrf'] = bin2hex(random_bytes(16)); return $_SESSION['pr_csrf']; }
 function csrf_field(): string { return '<input type="hidden" name="_csrf" value="' . csrf() . '">'; }
 function csrf_check(): void {
-    if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals(csrf(), $_POST['_csrf'] ?? '')) { http_response_code(419); exit('Session expired – reload the page.'); }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && !hash_equals(csrf(), $_POST['_csrf'] ?? '')) { http_response_code(403); exit('Session expired or invalid form – reload the page and try again.'); }
 }
 function audit(string $action, string $details = '', ?string $month = null): void {
     q('INSERT INTO ' . T('audit') . ' (ts, user_id, action, month, details, ip) VALUES (?,?,?,?,?,?)',
-      [date('Y-m-d H:i:s'), me()['emp_id'] ?? 'system', $action, $month, mb_substr($details, 0, 2000), $_SERVER['REMOTE_ADDR'] ?? 'cli']);
+      [date('Y-m-d H:i:s'), me()['emp_id'] ?? 'system', $action, $month, mb_substr($details, 0, 2000), function_exists('pr_client_ip') && PHP_SAPI !== 'cli' ? pr_client_ip() : ($_SERVER['REMOTE_ADDR'] ?? 'cli')]);
 }
 
 /* ------------------------------------------------------------------ rules */
